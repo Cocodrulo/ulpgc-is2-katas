@@ -1,4 +1,4 @@
-package software.ulpgc.kata3.io;
+package software.ulpgc.kata3.application;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedReader;
@@ -10,14 +10,20 @@ import java.net.URL;
 import java.net.URLConnection;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Function;
 import java.util.zip.GZIPInputStream;
 
+import software.ulpgc.kata3.io.MovieLoader;
 import software.ulpgc.kata3.model.Movie;
-import software.ulpgc.kata3.serializers.TsvMovieParser;
 
 public class RemoteMovieLoader implements MovieLoader {
     private static final String REMOTE_URL = "https://datasets.imdbws.com/title.basics.tsv.gz";
     private static final int BUFFER_SIZE = 65536;
+    private final Function<String, Movie> deseralizer;
+
+    public RemoteMovieLoader(Function<String, Movie> deserializer) {
+        this.deseralizer = deserializer;
+    }
 
     @Override
     public List<Movie> loadAll() {
@@ -44,12 +50,11 @@ public class RemoteMovieLoader implements MovieLoader {
 
     private List<Movie> loadFrom(BufferedReader reader) throws IOException {
         List<Movie> list = new ArrayList<>();
-        TsvMovieParser parser = new TsvMovieParser();
         reader.readLine();
         while (true) {
             String line = reader.readLine();
             if (line == null) break;
-            list.add(parser.from(line));
+            list.add(deseralizer.apply(line));
         }
         return list;
     }

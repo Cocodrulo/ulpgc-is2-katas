@@ -1,18 +1,17 @@
-package software.ulpgc.kata3.serializers;
+package software.ulpgc.kata3.application;
 
 import software.ulpgc.kata3.model.Movie;
 
-public class TsvMovieParser implements MovieParser {
-    @Override
-    public Movie from(String line) {
+public class TsvMovieParser {
+    public static Movie fromTsv(String line) {
         return from(line.split("\t"));
     }
 
-    private Movie from(String[] split) {
+    private static Movie from(String[] split) {
         return new Movie(split[2], toInt(split[7]));
     }
 
-    private int toInt(String str) {
+    private static int toInt(String str) {
         if (isVoid(str)) return -1;
         return Integer.parseInt(str);
     }

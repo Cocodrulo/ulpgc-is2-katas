@@ -1,6 +1,5 @@
-package software.ulpgc.kata3;
+package software.ulpgc.kata3.application;
 
-import software.ulpgc.kata3.io.RemoteMovieLoader;
 import software.ulpgc.kata3.model.Movie;
 
 import java.util.List;
