@@ -8,7 +8,7 @@ public class TsvMovieParser {
     }
 
     private static Movie from(String[] split) {
-        return new Movie(split[2], toInt(split[7]));
+        return new Movie(split[2], toInt(split[7]), toInt(split[5]));
     }
 
     private static int toInt(String str) {
