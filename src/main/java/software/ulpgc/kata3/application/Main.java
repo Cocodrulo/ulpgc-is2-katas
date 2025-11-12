@@ -1,16 +1,18 @@
 package software.ulpgc.kata3.application;
 
 import software.ulpgc.kata3.model.Movie;
+import software.ulpgc.kata3.viewmodel.Histogram;
+import software.ulpgc.kata3.viewmodel.HistogramBuilder;
 
 import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        RemoteMovieLoader remoteMovieLoader = new RemoteMovieLoader();
-        List<Movie> movies = remoteMovieLoader.loadAll();
-        IO.println(movies.size());
-        for (Movie movie : movies) {
-            IO.println(movie);
+        List<Movie> movies = new RemoteMovieLoader(TsvMovieParser::fromTsv).loadAll();
+        Histogram histogram = new HistogramBuilder(m -> (m.year() / 10) * 10).build(movies);
+
+        for (int bin : histogram) {
+            IO.println(bin + ": "+ histogram.count(bin));
         }
     }
 }
