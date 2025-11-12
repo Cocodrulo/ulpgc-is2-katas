@@ -1,6 +1,7 @@
 package software.ulpgc.kata2.io;
 
 import software.ulpgc.kata2.model.Movie;
+import software.ulpgc.kata2.serializers.TsvMovieParser;
 
 import java.io.*;
 import java.net.MalformedURLException;
@@ -40,11 +41,12 @@ public class RemoteMovieLoader implements MovieLoader {
 
     private List<Movie> loadFrom(BufferedReader reader) throws IOException {
         ArrayList<Movie> movies = new ArrayList<>();
+        TsvMovieParser parser = new TsvMovieParser();
         reader.readLine();
         while (true) {
             String line = reader.readLine();
             if (line == null) break;
-            movies.add();
+            movies.add(parser.from(line));
         }
 
         return movies;
