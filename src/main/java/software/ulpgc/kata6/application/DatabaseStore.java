@@ -41,8 +41,8 @@ public class DatabaseStore implements Store {
     private Movie readFrom(ResultSet rs) throws SQLException {
         return new Movie(
                 rs.getString("title"),
-                rs.getInt("year"),
-                rs.getInt("duration")
+                rs.getInt("duration"),
+                rs.getInt("year")
         );
     }
 
